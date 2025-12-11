@@ -1,0 +1,48 @@
+<¡DOCTYPE.html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes</title>
+    <style>
+        body {
+        font-family: arial;
+        margin: 40.px;
+    </style>
+</head>
+<body>
+<h1>Reportes</h1>
+<hr>
+<h2>Reportes</h2>
+<input id="productName" type="text" placeholder="Nombre del producto"><br>
+<input id="problemDescription" type="text" placeholder="Descripcion"><br>
+<input id="reportDate" type="text" placeholder="Fecha"><br>
+<button onclick="createReport()">Crear</button>
+<p id="create-msg"></p>
+<hr>
+<h2>Buscar un Reporte</h2>
+<input id="reportId" type="number" placeholder="Id"><br>
+<button onclick="getReport()">Buscar</button>
+<div id="report-result"></div>
+<hr>
+<h2>Listar Reportes</h2>
+<button onclick="loadReport()">Cargar Lista</button>
+<div id="report-list"></div>
+<hr>
+<h2>Eliminar Reportes por ID</h2>
+<input id="deleteId" type="number" placeholder="Id a eliminar">
+<button onclick="deleteReport()">Eliminar</button>
+<p id="delete-msg"></p>
+
+<script>
+    async function deleteReport(){
+    cont id=document.getElementById("deleteId").value;
+    const msg = document.getElementById("delete-msg");
+    msg.innerHTML="";
+    const response=await fetch("/report/delete/"+id,{
+    method:"DELETE"
+    });
+
+    }
+</script>
+</body>
